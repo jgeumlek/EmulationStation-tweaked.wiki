@@ -4,12 +4,15 @@ This isn't a huge fork, just some relatively small changes to improve usability 
 
 Upstream is unfortunately stalled, otherwise these would be pull requests. (Should upstream ever want these additions, I'll gladly share).
 
+This fork is a drop-in replacement for upstream. (Although if you happened to be using the gamelistdb branch, your dates might be stored wrong. One manual SQL update can fix that though, or you could rescrape.)
+
 # Changes
 
 At the time of writing, these are the notable differences from the Aloshi/EmulationStation upstream.
 
 * Use the gameslistdb branch, since a sqlite table lets me sleep easier than huge xml files.
 * Use that database power to create nice sorting options simply.
+* Tags and Filters!
 * Do not perform file system scans automatically on start (unless a system has no games).
 * Greatly restructure the menus.
 * Make the common case of menus support cyclic navigation.
@@ -25,3 +28,50 @@ This repo instead has one combined menu, that shows the game list options only w
 * start: If in a menu  we close it, if selecting a game we launch it.
 
 (For a more specific changelog, the commit history is available of course.)
+
+# Filters
+
+This is the largest feature change from upstream. Filters are a new file type in the database, placed in the same table as all the games and folders. 
+
+They store a string used to form a database query. It is directly inserted into the "WHERE" clause of the SQL statement.
+
+When selected, a filter populates the viewed list with both of the following:
+
+* Any "children" of the filter, which may be other filters.
+* Any files that match the filter's query string. (Note: Not folders or other filters!)
+
+Some example queries to enter as a filter:
+
+* `rating > 0.6 AND playcount > 0` returns games with a rating over 3 stars out of 5 and have been played before.
+* `name like "%mario%"` returns games where the displayed name contains the substring "mario" (case insensitive)
+* `year between 1990 and 1999` returns games where the release year was in the 90s.
+
+For more on the syntax, look up sqlite's SQL language.
+
+The following columns are available for filters:
+
+* `fileid` The file name relative to the system root folder.
+* `systemid` The system identifier set in es_systems.cfg
+* `fileexists` A mostly unused 0/1 flag representing whether this file actually exists on the file system.
+* `name` The name displayed in the game list
+* `desc` The description text
+* `image` path to image displayed in game list
+* `rating` a floating point value between 0 and 1.0
+* `releasedate` A string representing the date of release
+* `developer` A string representing the developer of the game.
+* `publisher` A string representing the publisher of the game
+* `genre` A string representing the genre of the game
+* `players` How many players the game supports
+* `playcount` How many times this game has been launched
+* `lastplayed` A string representing the time this game was last launched
+* `year` A computed-at-filter-time integer representing the year from the releasedate.
+
+Entries in this table are identified with a filepath for the sake of doing the folder hierarchy. This means filters need a filepath as well in order to be stored. When creating a filter, you'll be asked to give it a file name, and it will be placed in the path of the currently viewed list. Filters are purely stored in the database, not on the file system, but the user should still ensure their aren't conflicts.
+
+# Tags
+
+A game can also be given arbitrary tags. At the moment, the metadata editor has two extra actions, add a tag, and remove a tag. Their is no current way to view a game's tags outside of opening the sqlite database table yourself. This UI is very rough, but at least it exists.
+
+Tags are available to a filter query via a view named `tags`. The following demonstrates a valid filter:
+
+    "favorite" in tags
