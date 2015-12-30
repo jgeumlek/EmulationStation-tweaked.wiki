@@ -71,7 +71,7 @@ Entries in this table are identified with a filepath for the sake of doing the f
 
 # Tags
 
-A game can also be given arbitrary tags. At the moment, the metadata editor has two extra actions, add a tag, and remove a tag. Their is no current way to view a game's tags outside of opening the sqlite database table yourself. This UI is very rough, but at least it exists.
+A game can also be given arbitrary tags. At the moment, the metadata editor has two extra actions, add a tag, and remove a tag. There is no current way to view a game's tags outside of opening the sqlite database table yourself. This UI is very rough, but at least it exists.
 
 Tags are available to a filter query via a view named `tags`. The following demonstrates a valid filter:
 
