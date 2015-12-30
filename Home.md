@@ -67,7 +67,7 @@ The following columns are available for filters:
 * `lastplayed` A string representing the time this game was last launched
 * `year` A computed-at-filter-time integer representing the year from the releasedate.
 
-Entries in this table are identified with a filepath for the sake of doing the folder hierarchy. This means filters need a filepath as well in order to be stored. When creating a filter, you'll be asked to give it a file name, and it will be placed in the path of the currently viewed list. Filters are purely stored in the database, not on the file system, but the user should still ensure their aren't conflicts.
+Entries in this table are identified with a filepath for the sake of doing the folder hierarchy. This means filters need a filepath as well in order to be stored. When creating a filter, you'll be asked to give it a file name, and it will be placed in the path of the currently viewed list. Filters are purely stored in the database, not on the file system, but the user should still ensure there aren't conflicts.
 
 # Tags
 
