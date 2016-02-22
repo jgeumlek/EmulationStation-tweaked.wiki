@@ -77,11 +77,13 @@ Tags are available to a filter query via a view named `tags`. The following demo
 
     "favorite" in tags
 
-# Hidden Setting "MakeCombinedSystem"
+# Filters on Systems
 
-In es_settings.cfg, if the boolean "MakeCombinedSystem" is set to true, an additional system is created at the top level. This system has no file path/extension/launch command of its own, has the display name "all", and starts with no entries. WARNING: It will use the theme folder "all" which does not exist in "simple" theme shipped with EmulationStation.
+An extra "filter" field has been added as a possibility in es_systems.cfg. It specifies a filter that all files must match in order to be shown under that system. This allows for easy set up of hiding certain files from view. For example
 
-This special system has the special property that any filters creating in it will return results from all other systems. Games will be launched with their appropriate system launch command, of course.
+    <filter>"hidden" not in tags</filter>
+
+If a system has a filter but no filepath, it acts as a meta-system, capable of displaying games from any system.
 
 # Sorts
 
